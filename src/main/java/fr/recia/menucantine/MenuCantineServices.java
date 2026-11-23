@@ -64,7 +64,8 @@ public class MenuCantineServices {
          *  alors la recherche se fera sur cette date en question.
          */
         LocalDate today = LocalDate.now();
-        if (!Objects.equals(requete.getDateJour(), "")) {
+        // Cette ligne verifiait seulement si la date est vide et non si elle est null et j'avais une erreur 500 donc je l'ai changé
+        if (requete.getDateJour() != null && !requete.getDateJour().isEmpty()) {
             DateTimeFormatter formatter = DateTimeFormatter.ofPattern("dd/MM/yyyy");
             today = LocalDate.parse(requete.getDateJour(), formatter);
         }
