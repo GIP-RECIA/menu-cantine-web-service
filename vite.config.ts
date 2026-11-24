@@ -1,16 +1,16 @@
 /* eslint-disable node/prefer-global/process */
-import type { ConfigEnv } from 'vite'
-import { readFileSync } from 'node:fs'
-import { fileURLToPath, URL } from 'node:url'
+import type {ConfigEnv} from 'vite'
+import {readFileSync} from 'node:fs'
+import {fileURLToPath, URL} from 'node:url'
 import VueI18nPlugin from '@intlify/unplugin-vue-i18n/vite'
 import vue from '@vitejs/plugin-vue'
-import { defineConfig, loadEnv } from 'vite'
+import {defineConfig, loadEnv} from 'vite'
 import vueDevTools from 'vite-plugin-vue-devtools'
-import { parseString } from 'xml2js'
-import { slugify } from './src/main/webapp/src/utils/stringUtils.ts'
+import {parseString} from 'xml2js'
+import {slugify} from './src/main/webapp/src/utils/stringUtils.ts'
 
 // https://vitejs.dev/config/
-export default ({ mode }: ConfigEnv) => {
+export default ({mode}: ConfigEnv) => {
   const env = loadEnv(mode, process.cwd())
 
   const {
@@ -63,7 +63,7 @@ export default ({ mode }: ConfigEnv) => {
     server: {
       allowedHosts: JSON.parse(VITE_ALLOWED_HOSTS ?? '[]'),
       proxy: {
-        '^(?:/[^/]*)?/(?=api|app)': {
+        '^(?:/[^/]*)?/(?=api|app|img)': {
           target: VITE_PROXY_API_URL,
           changeOrigin: true,
         },

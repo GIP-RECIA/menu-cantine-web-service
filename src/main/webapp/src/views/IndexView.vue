@@ -20,31 +20,26 @@ import {
 } from '@fortawesome/free-solid-svg-icons'
 
 import { FontAwesomeIcon } from '@fortawesome/vue-fontawesome'
-import { onMounted } from 'vue'
+import { onMounted, ref } from 'vue'
 import { useI18n } from 'vue-i18n'
 import MenuChoixPlat from '@/components/MenuChoixPlat.vue'
 import PageLayout from '@/components/PageLayout.vue'
 import { getMenu } from '@/services/api'
 
 const { t } = useI18n()
-const fauxPlat = {
-  choix: [
-    { family: 'Entrée', name: 'Raclette', allergens: 'Monoxyde de dihydrogène' },
-    { family: 'Plat', name: 'Burger végé', allergens: 'Céléri' },
-  ],
-}
+const menu = ref()
 
 function displayModal(choix: unknown) {
   console.warn('Clic sur', choix)
 }
 
 function urlImage(img: string) {
-  return img
+  return `${import.meta.env.VITE_BASE_URI}/img/${img}`
 }
 
 onMounted(async () => {
-  const menu = await getMenu('TEST')
-  console.warn('Menu reçu', menu)
+  menu.value = await getMenu('TEST')
+  console.warn('Menu reçu', menu.value)
 })
 </script>
 
@@ -65,14 +60,22 @@ onMounted(async () => {
           />
         </a>
       </template>
+      <template v-if="menu">
+        <template
+          v-for="(partie, idx) in menu.jours[0].destinations[1].menu"
+          :key="idx"
+        >
+          <MenuChoixPlat
+            v-if="!partie.typeVide"
+            :partie="partie"
+            :display-modal="displayModal"
+            :url-img="urlImage"
+            :gem-rcn-data="[]"
+            :nb-plats="partie.nbPlats"
+          />
+        </template>
+      </template>
     </PageLayout>
-    <MenuChoixPlat
-      :partie="fauxPlat"
-      :display-modal="displayModal"
-      :url-img="urlImage"
-      :gem-rcn-data="[]"
-      :nb-plats="2"
-    />
   </div>
 </template>
 
