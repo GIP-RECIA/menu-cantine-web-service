@@ -18,11 +18,34 @@
 import {
   faArrowLeft,
 } from '@fortawesome/free-solid-svg-icons'
+
 import { FontAwesomeIcon } from '@fortawesome/vue-fontawesome'
+import { onMounted } from 'vue'
 import { useI18n } from 'vue-i18n'
+import MenuChoixPlat from '@/components/MenuChoixPlat.vue'
 import PageLayout from '@/components/PageLayout.vue'
+import { getMenu } from '@/services/api'
 
 const { t } = useI18n()
+const fauxPlat = {
+  choix: [
+    { family: 'Entrée', name: 'Raclette', allergens: 'Monoxyde de dihydrogène' },
+    { family: 'Plat', name: 'Burger végé', allergens: 'Céléri' },
+  ],
+}
+
+function displayModal(choix: unknown) {
+  console.warn('Clic sur', choix)
+}
+
+function urlImage(img: string) {
+  return img
+}
+
+onMounted(async () => {
+  const menu = await getMenu('TEST')
+  console.warn('Menu reçu', menu)
+})
 </script>
 
 <template>
@@ -43,6 +66,13 @@ const { t } = useI18n()
         </a>
       </template>
     </PageLayout>
+    <MenuChoixPlat
+      :partie="fauxPlat"
+      :display-modal="displayModal"
+      :url-img="urlImage"
+      :gem-rcn-data="[]"
+      :nb-plats="2"
+    />
   </div>
 </template>
 

@@ -13,3 +13,14 @@
  * See the License for the specific language governing permissions and
  * limitations under the License.
  */
+
+import { instance } from '@/utils/axiosUtils.ts'
+
+async function getMenu(uai: string) {
+  const response = await instance.get('/api/menu', {
+    params: { uai },
+  }) // async car elle attends la reponse du serveur
+  return response.data
+}
+
+export { getMenu }
