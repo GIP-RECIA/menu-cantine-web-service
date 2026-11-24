@@ -27,7 +27,7 @@ import PageLayout from '@/components/PageLayout.vue'
 import { getMenu } from '@/services/api'
 
 const { t } = useI18n()
-const menu = ref()
+const weekMenu = ref()
 
 function displayModal(choix: unknown) {
   console.warn('Clic sur', choix)
@@ -38,8 +38,8 @@ function urlImage(img: string) {
 }
 
 onMounted(async () => {
-  menu.value = await getMenu('TEST')
-  console.warn('Menu reçu', menu.value)
+  weekMenu.value = await getMenu('TEST')
+  console.warn('Menu reçu', weekMenu.value)
 })
 </script>
 
@@ -60,20 +60,26 @@ onMounted(async () => {
           />
         </a>
       </template>
-      <template v-if="menu">
-        <template
-          v-for="(partie, idx) in menu.jours[0].destinations[1].menu"
-          :key="idx"
+      <template v-if="weekMenu">
+        <section
+          v-for="(repas, idxRepas) in weekMenu.jours[0].destinations"
+          :key="idxRepas"
         >
-          <MenuChoixPlat
-            v-if="!partie.typeVide"
-            :partie="partie"
-            :display-modal="displayModal"
-            :url-img="urlImage"
-            :gem-rcn-data="[]"
-            :nb-plats="partie.nbPlats"
-          />
-        </template>
+          <h2>{{ repas.name }}</h2>
+          <template
+            v-for="(partie, idx) in repas.menu"
+            :key="idx"
+          >
+            <MenuChoixPlat
+              v-if="!partie.typeVide"
+              :partie="partie"
+              :display-modal="displayModal"
+              :url-img="urlImage"
+              :gem-rcn-data="[]"
+              :nb-plats="partie.nbPlats"
+            />
+          </template>
+        </section>
       </template>
     </PageLayout>
   </div>
