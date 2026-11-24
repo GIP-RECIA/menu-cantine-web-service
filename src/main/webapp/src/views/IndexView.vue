@@ -61,25 +61,31 @@ onMounted(async () => {
         </a>
       </template>
       <template v-if="weekMenu">
-        <section
-          v-for="(repas, idxRepas) in weekMenu.jours[0].destinations"
-          :key="idxRepas"
+        <article
+          v-for="(day, idxDay) in weekMenu.jours"
+          :key="idxDay"
         >
-          <h2>{{ repas.name }}</h2>
-          <template
-            v-for="(partie, idx) in repas.menu"
-            :key="idx"
+          <h2>{{ day.jour }}</h2>
+          <section
+            v-for="(repas, idxRepas) in day.destinations"
+            :key="idxRepas"
           >
-            <MenuChoixPlat
-              v-if="!partie.typeVide"
-              :partie="partie"
-              :display-modal="displayModal"
-              :url-img="urlImage"
-              :gem-rcn-data="[]"
-              :nb-plats="partie.nbPlats"
-            />
-          </template>
-        </section>
+            <h3>{{ repas.name }}</h3>
+            <template
+              v-for="(partie, idx) in repas.menu"
+              :key="idx"
+            >
+              <MenuChoixPlat
+                v-if="!partie.typeVide"
+                :partie="partie"
+                :display-modal="displayModal"
+                :url-img="urlImage"
+                :gem-rcn-data="[]"
+                :nb-plats="partie.nbPlats"
+              />
+            </template>
+          </section>
+        </article>
       </template>
     </PageLayout>
   </div>
