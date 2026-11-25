@@ -23,14 +23,16 @@ import { FontAwesomeIcon } from '@fortawesome/vue-fontawesome'
 import { onMounted, ref } from 'vue'
 import { useI18n } from 'vue-i18n'
 import MenuJour from '@/components/MenuJour.vue'
+import MenuModal from '@/components/MenuModal.vue'
 import PageLayout from '@/components/PageLayout.vue'
 import { getMenu } from '@/services/api'
 
 const { t } = useI18n()
 const weekMenu = ref()
+const selectedDish = ref()
 
-function displayModal(choix: unknown) {
-  console.warn('Clic sur', choix)
+function displayModal(dish: unknown) {
+  selectedDish.value = dish
 }
 
 function urlImage(img: string) {
@@ -70,6 +72,13 @@ onMounted(async () => {
           :gem-rcn-data="[]"
         />
       </template>
+      <MenuModal
+        v-if="selectedDish"
+        :dish="selectedDish"
+        :gem-rcn-data="[]"
+        :url-img="urlImage"
+        @close="selectedDish = undefined"
+      />
     </PageLayout>
   </div>
 </template>
