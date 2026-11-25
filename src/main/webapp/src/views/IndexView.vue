@@ -22,7 +22,7 @@ import {
 import { FontAwesomeIcon } from '@fortawesome/vue-fontawesome'
 import { onMounted, ref } from 'vue'
 import { useI18n } from 'vue-i18n'
-import MenuChoixPlat from '@/components/MenuChoixPlat.vue'
+import MenuJour from '@/components/MenuJour.vue'
 import PageLayout from '@/components/PageLayout.vue'
 import { getMenu } from '@/services/api'
 
@@ -61,31 +61,14 @@ onMounted(async () => {
         </a>
       </template>
       <template v-if="weekMenu">
-        <article
+        <MenuJour
           v-for="(day, idxDay) in weekMenu.jours"
           :key="idxDay"
-        >
-          <h2>{{ day.jour }}</h2>
-          <section
-            v-for="(meal, idxMeal) in day.destinations"
-            :key="idxMeal"
-          >
-            <h3>{{ meal.name }}</h3>
-            <template
-              v-for="(course, idx) in meal.menu"
-              :key="idx"
-            >
-              <MenuChoixPlat
-                v-if="!course.typeVide"
-                :course="course"
-                :display-modal="displayModal"
-                :url-img="urlImage"
-                :gem-rcn-data="[]"
-                :nb-plats="course.nbPlats"
-              />
-            </template>
-          </section>
-        </article>
+          :day="day"
+          :display-modal="displayModal"
+          :url-img="urlImage"
+          :gem-rcn-data="[]"
+        />
       </template>
     </PageLayout>
   </div>
