@@ -46,9 +46,12 @@ function removeYearFromDate(date: string) {
   return `${dateParts[0]} ${dateParts[1]}`
 }
 
+async function loadWeek(date?: string) {
+  weekMenu.value = await getMenu('TEST', date)
+}
+
 onMounted(async () => {
-  weekMenu.value = await getMenu('TEST')
-  console.warn('Menu reçu', weekMenu.value)
+  loadWeek()
 })
 </script>
 
@@ -71,8 +74,22 @@ onMounted(async () => {
       </template>
       <template v-if="weekMenu">
         <header>
+          <button
+            v-if="weekMenu.previousWeek"
+            type="button"
+            @click="loadWeek(weekMenu.previousWeek)"
+          >
+            &lt;
+          </button>
           <span>{{ removeYearFromDate(weekMenu.debut) }}</span>
           <span> au {{ removeYearFromDate(weekMenu.fin) }}</span>
+          <button
+            v-if="weekMenu.nextWeek"
+            type="button"
+            @click="loadWeek(weekMenu.nextWeek)"
+          >
+            &gt;
+          </button>
         </header>
         <MenuJour
           v-for="(day, idxDay) in weekMenu.jours"

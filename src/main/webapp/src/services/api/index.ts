@@ -16,9 +16,9 @@
 
 import { instance } from '@/utils/axiosUtils.ts'
 
-async function getMenu(uai: string) {
+async function getMenu(uai: string, dateJour?: string) {
   const response = await instance.get('/api/menu', {
-    params: { uai },
+    params: { uai, dateJour },
   }) // async car elle attends la reponse du serveur
   return response.data
 }
