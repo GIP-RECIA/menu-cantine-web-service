@@ -16,7 +16,7 @@
 
 <script setup>
 defineProps({
-  partie: {
+  course: {
     type: Object,
     required: true,
     validator: val => Array.isArray(val.choix) && val.choix.length > 0,
@@ -30,12 +30,12 @@ defineProps({
 
 <template>
   <div id="menuchoixplat">
-    <header :class="{ vide: partie.typeVide }">
-      <span>{{ partie.choix[0].family }}</span>
+    <header :class="{ vide: course.typeVide }">
+      <span>{{ course.choix[0].family }}</span>
     </header>
     <ul>
       <li
-        v-for="(choix, idxChoix) in partie.choix"
+        v-for="(choix, idxChoix) in course.choix"
         :key="idxChoix"
         class="choix"
         :class="[{ vide: choix.typeVide, vide0: choix.typeVide && nbPlats <= idxChoix }]"
