@@ -39,6 +39,13 @@ function urlImage(img: string) {
   return `${import.meta.env.VITE_BASE_URI}/img/${img}`
 }
 
+function removeYearFromDate(date: string) {
+  if (!date)
+    return ''
+  const dateParts = date.split(' ')
+  return `${dateParts[0]} ${dateParts[1]}`
+}
+
 onMounted(async () => {
   weekMenu.value = await getMenu('TEST')
   console.warn('Menu reçu', weekMenu.value)
@@ -63,6 +70,10 @@ onMounted(async () => {
         </a>
       </template>
       <template v-if="weekMenu">
+        <header>
+          <span>{{ removeYearFromDate(weekMenu.debut) }}</span>
+          <span> au {{ removeYearFromDate(weekMenu.fin) }}</span>
+        </header>
         <MenuJour
           v-for="(day, idxDay) in weekMenu.jours"
           :key="idxDay"
