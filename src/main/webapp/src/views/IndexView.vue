@@ -20,12 +20,16 @@ import {
 } from '@fortawesome/free-solid-svg-icons'
 
 import { FontAwesomeIcon } from '@fortawesome/vue-fontawesome'
+import { Navigation } from 'swiper/modules'
+import { Swiper, SwiperSlide } from 'swiper/vue'
 import { onMounted, ref } from 'vue'
 import { useI18n } from 'vue-i18n'
 import MenuJour from '@/components/MenuJour.vue'
 import MenuModal from '@/components/MenuModal.vue'
 import PageLayout from '@/components/PageLayout.vue'
 import { getMenu } from '@/services/api'
+import 'swiper/css'
+import 'swiper/css/navigation'
 
 const { t } = useI18n()
 const weekMenu = ref()
@@ -73,7 +77,7 @@ onMounted(async () => {
         </a>
       </template>
       <template v-if="weekMenu">
-        <header class="week-slide">
+        <header class="week-nav">
           <button
             v-if="weekMenu.previousWeek"
             type="button"
@@ -91,16 +95,28 @@ onMounted(async () => {
             &gt;
           </button>
         </header>
-        <div class="week">
-          <MenuJour
+        <Swiper
+          :modules="[Navigation]"
+          navigation
+          :slides-per-view="1"
+          :breakpoints="{
+            576: { slidesPerView: 2 },
+            768: { slidesPerView: 3 },
+            992: { slidesPerView: 5 },
+          }"
+        >
+          <SwiperSlide
             v-for="(day, idxDay) in weekMenu.jours"
             :key="idxDay"
-            :day="day"
-            :display-modal="displayModal"
-            :url-img="urlImage"
-            :gem-rcn-data="[]"
-          />
-        </div>
+          >
+            <MenuJour
+              :day="day"
+              :display-modal="displayModal"
+              :url-img="urlImage"
+              :gem-rcn-data="[]"
+            />
+          </SwiperSlide>
+        </Swiper>
       </template>
       <MenuModal
         v-if="selectedDish"
@@ -124,16 +140,7 @@ onMounted(async () => {
   }
 }
 
-.week {
-  display: flex;
-  flex-wrap: wrap;
-
-  > .day {
-    flex: 1;
-  }
-}
-
-.week-slide {
+.week-nav {
   display: flex;
   justify-content: center;
   align-items: center;
@@ -153,8 +160,13 @@ onMounted(async () => {
     margin-bottom: -10px;
     cursor: pointer;
   }
+
   > span {
     white-space: nowrap;
   }
+}
+
+.swiper {
+  width: 100%;
 }
 </style>
