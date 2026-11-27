@@ -127,6 +127,7 @@ onMounted(async () => {
 .week {
   display: flex;
   flex-wrap: wrap;
+
   > .day {
     flex: 1;
   }
