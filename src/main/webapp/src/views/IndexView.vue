@@ -73,7 +73,7 @@ onMounted(async () => {
         </a>
       </template>
       <template v-if="weekMenu">
-        <header>
+        <header class="week-slide">
           <button
             v-if="weekMenu.previousWeek"
             type="button"
@@ -130,6 +130,31 @@ onMounted(async () => {
 
   > .day {
     flex: 1;
+  }
+}
+
+.week-slide {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 8px;
+  background-color: #545454;
+  color: white;
+  font-size: 16px;
+
+  > button {
+    color: #d0d0d0;
+    background-color: transparent;
+    border: 0;
+    font-size: 32px;
+    font-weight: bold;
+    padding: 0 16px;
+    margin-top: -10px;
+    margin-bottom: -10px;
+    cursor: pointer;
+  }
+  > span {
+    white-space: nowrap;
   }
 }
 </style>
