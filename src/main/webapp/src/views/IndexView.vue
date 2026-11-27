@@ -91,14 +91,16 @@ onMounted(async () => {
             &gt;
           </button>
         </header>
-        <MenuJour
-          v-for="(day, idxDay) in weekMenu.jours"
-          :key="idxDay"
-          :day="day"
-          :display-modal="displayModal"
-          :url-img="urlImage"
-          :gem-rcn-data="[]"
-        />
+        <div class="week">
+          <MenuJour
+            v-for="(day, idxDay) in weekMenu.jours"
+            :key="idxDay"
+            :day="day"
+            :display-modal="displayModal"
+            :url-img="urlImage"
+            :gem-rcn-data="[]"
+          />
+        </div>
       </template>
       <MenuModal
         v-if="selectedDish"
@@ -119,6 +121,14 @@ onMounted(async () => {
   > header > .heading > .btn-tertiary {
     align-self: flex-start;
     font-size: var(--#{$prefix}font-size-md);
+  }
+}
+
+.week {
+  display: flex;
+  flex-wrap: wrap;
+  > .day {
+    flex: 1;
   }
 }
 </style>
