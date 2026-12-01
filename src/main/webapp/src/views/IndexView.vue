@@ -28,10 +28,13 @@ import MenuJour from '@/components/MenuJour.vue'
 import MenuModal from '@/components/MenuModal.vue'
 import PageLayout from '@/components/PageLayout.vue'
 import { getMenu } from '@/services/api'
+import { errorHandler } from '@/utils/axiosUtils.ts'
 import 'swiper/css'
 import 'swiper/css/navigation'
 
 const { t } = useI18n()
+type LoadStatus = 'loading' | 'success' | 'error'
+const status = ref<LoadStatus>('loading')
 const weekMenu = ref()
 const selectedDish = ref()
 
@@ -51,7 +54,15 @@ function removeYearFromDate(date: string) {
 }
 
 async function loadWeek(date?: string) {
-  weekMenu.value = await getMenu('TEST', date)
+  status.value = 'loading'
+  try {
+    weekMenu.value = await getMenu('TEST', date)
+    status.value = 'success'
+  }
+  catch (e) {
+    errorHandler(e)
+    status.value = 'error'
+  }
 }
 
 onMounted(async () => {
@@ -76,48 +87,59 @@ onMounted(async () => {
           />
         </a>
       </template>
-      <template v-if="weekMenu">
-        <header class="week-nav">
-          <button
-            v-if="weekMenu.previousWeek"
-            type="button"
-            @click="loadWeek(weekMenu.previousWeek)"
-          >
-            &lt;
-          </button>
-          <span>{{ removeYearFromDate(weekMenu.debut) }}</span>
-          <span> au {{ removeYearFromDate(weekMenu.fin) }}</span>
-          <button
-            v-if="weekMenu.nextWeek"
-            type="button"
-            @click="loadWeek(weekMenu.nextWeek)"
-          >
-            &gt;
-          </button>
-        </header>
-        <Swiper
-          :modules="[Navigation]"
-          navigation
-          :slides-per-view="1"
-          :breakpoints="{
-            576: { slidesPerView: 2 },
-            768: { slidesPerView: 3 },
-            992: { slidesPerView: 5 },
-          }"
+      <header
+        v-if="weekMenu"
+        class="week-nav"
+      >
+        <button
+          v-if="weekMenu.previousWeek"
+          type="button"
+          @click="loadWeek(weekMenu.previousWeek)"
         >
-          <SwiperSlide
-            v-for="(day, idxDay) in weekMenu.jours"
-            :key="idxDay"
-          >
-            <MenuJour
-              :day="day"
-              :display-modal="displayModal"
-              :url-img="urlImage"
-              :gem-rcn-data="[]"
-            />
-          </SwiperSlide>
-        </Swiper>
-      </template>
+          &lt;
+        </button>
+        <span>{{ removeYearFromDate(weekMenu.debut) }}</span>
+        <span> au {{ removeYearFromDate(weekMenu.fin) }}</span>
+        <button
+          v-if="weekMenu.nextWeek"
+          type="button"
+          @click="loadWeek(weekMenu.nextWeek)"
+        >
+          &gt;
+        </button>
+      </header>
+      <p v-if="status === 'loading'">
+        Chargement…
+      </p>
+      <p v-else-if="status === 'error'">
+        Le menu n'a pas pu être chargé.
+      </p>
+      <p v-else-if="weekMenu.nbJours === 0">
+        Aucun menu n'a été trouvé pour cette semaine.
+      </p>
+      <Swiper
+        v-else
+        :modules="[Navigation]"
+        navigation
+        :slides-per-view="1"
+        :breakpoints="{
+          576: { slidesPerView: 2 },
+          768: { slidesPerView: 3 },
+          992: { slidesPerView: 5 },
+        }"
+      >
+        <SwiperSlide
+          v-for="(day, idxDay) in weekMenu.jours"
+          :key="idxDay"
+        >
+          <MenuJour
+            :day="day"
+            :display-modal="displayModal"
+            :url-img="urlImage"
+            :gem-rcn-data="[]"
+          />
+        </SwiperSlide>
+      </Swiper>
       <MenuModal
         v-if="selectedDish"
         :dish="selectedDish"
