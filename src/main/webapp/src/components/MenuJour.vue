@@ -13,7 +13,9 @@
  See the License for the specific language governing permissions and
  limitations under the License.
 -->
-<script setup>
+<script setup lang="ts">
+import type { PropType } from 'vue'
+import type { Day } from '@/types/Day'
 import { computed } from 'vue'
 import MenuChoixPlat from '@/components/MenuChoixPlat.vue'
 
@@ -21,11 +23,22 @@ const props = defineProps({
   day: {
     type: Object,
     required: true,
-    validator: obj => (obj.typeVide ? true : obj.destinations),
+    validator: (obj: Day) => (obj.typeVide
+      ? true
+      : Array.isArray(obj.destinations) && obj.destinations.length > 0),
   },
-  displayModal: Function,
-  urlImg: Function,
-  gemRcnData: Array,
+  displayModal: {
+    type: Function,
+    required: true,
+  },
+  gemRcnData: {
+    type: Array as PropType<{ color: string, comment: string }[]>,
+    required: true,
+  },
+  urlImg: {
+    type: Function,
+    required: true,
+  },
 })
 
 const dayOfMonth = computed(() => {

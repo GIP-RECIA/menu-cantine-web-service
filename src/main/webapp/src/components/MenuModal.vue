@@ -14,14 +14,22 @@
  limitations under the License.
 -->
 
-<script setup>
+<script setup lang="ts">
+import type { PropType } from 'vue'
+
 defineProps({
   dish: {
     type: Object,
     required: true,
   },
-  gemRcnData: Array,
-  urlImg: Function,
+  gemRcnData: {
+    type: Array as PropType<{ color: string, comment: string }[]>,
+    required: true,
+  },
+  urlImg: {
+    type: Function,
+    required: true,
+  },
 })
 
 defineEmits(['close'])

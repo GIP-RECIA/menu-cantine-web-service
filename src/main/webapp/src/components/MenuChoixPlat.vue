@@ -14,17 +14,31 @@
  limitations under the License.
 -->
 
-<script setup>
+<script setup lang="ts">
+import type { PropType } from 'vue'
+
 defineProps({
   course: {
-    type: Object,
+    type: Object as PropType<{ typeVide?: boolean, choix: Array<any> }>,
     required: true,
-    validator: val => Array.isArray(val.choix) && val.choix.length > 0,
+    validator: (val: { choix: unknown[] }) => Array.isArray(val.choix) && val.choix.length > 0,
   },
-  displayModal: Function,
-  urlImg: Function,
-  gemRcnData: Array,
-  nbPlats: Number,
+  displayModal: {
+    type: Function,
+    required: true,
+  },
+  gemRcnData: {
+    type: Array as PropType<{ color: string, comment: string }[]>,
+    required: true,
+  },
+  urlImg: {
+    type: Function,
+    required: true,
+  },
+  nbPlats: {
+    type: Number,
+    required: true,
+  },
 })
 </script>
 
