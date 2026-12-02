@@ -17,6 +17,8 @@
 <script setup lang="ts">
 import {
   faArrowLeft,
+  faChevronLeft,
+  faChevronRight,
 } from '@fortawesome/free-solid-svg-icons'
 
 import { FontAwesomeIcon } from '@fortawesome/vue-fontawesome'
@@ -24,6 +26,7 @@ import { Navigation } from 'swiper/modules'
 import { Swiper, SwiperSlide } from 'swiper/vue'
 import { onMounted, ref } from 'vue'
 import { useI18n } from 'vue-i18n'
+import ErrorState from '@/components/ErrorState.vue'
 import MenuJour from '@/components/MenuJour.vue'
 import MenuModal from '@/components/MenuModal.vue'
 import PageLayout from '@/components/PageLayout.vue'
@@ -56,7 +59,7 @@ function removeYearFromDate(date: string) {
 async function loadWeek(date?: string) {
   status.value = 'loading'
   try {
-    weekMenu.value = await getMenu('TEST', date)
+    weekMenu.value = await getMenu('0281197Z', date)
     status.value = 'success'
   }
   catch (e) {
@@ -94,26 +97,28 @@ onMounted(async () => {
         <button
           v-if="weekMenu.previousWeek"
           type="button"
+          class="btn-secondary small circle"
+          title="Semaine précédente"
           @click="loadWeek(weekMenu.previousWeek)"
         >
-          &lt;
+          <FontAwesomeIcon :icon="faChevronLeft" />
         </button>
         <span>{{ removeYearFromDate(weekMenu.debut) }}</span>
         <span> au {{ removeYearFromDate(weekMenu.fin) }}</span>
         <button
           v-if="weekMenu.nextWeek"
           type="button"
+          class="btn-secondary small circle"
+          title="Semaine suivante"
           @click="loadWeek(weekMenu.nextWeek)"
         >
-          &gt;
+          <FontAwesomeIcon :icon="faChevronRight" />
         </button>
       </header>
       <p v-if="status === 'loading'">
         Chargement…
       </p>
-      <p v-else-if="status === 'error'">
-        Le menu n'a pas pu être chargé.
-      </p>
+      <ErrorState v-else-if="status === 'error'" />
       <p v-else-if="weekMenu.nbJours === 0">
         Aucun menu n'a été trouvé pour cette semaine.
       </p>
@@ -140,6 +145,7 @@ onMounted(async () => {
           />
         </SwiperSlide>
       </Swiper>
+
       <MenuModal
         v-if="selectedDish"
         :dish="selectedDish"
@@ -178,8 +184,6 @@ onMounted(async () => {
     font-size: 32px;
     font-weight: bold;
     padding: 0 16px;
-    margin-top: -10px;
-    margin-bottom: -10px;
     cursor: pointer;
   }
 
