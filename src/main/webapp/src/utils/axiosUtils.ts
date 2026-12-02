@@ -32,27 +32,21 @@ const instance = axios.create({
   withCredentials: true,
 })
 
-function errorHandler(
-  e: any,
-  toastOrI18n?: boolean | string,
-): void {
+function errorHandler(e: any, toastOrI18n?: boolean | string): void {
   let showToast: boolean = typeof toastOrI18n == 'boolean' && toastOrI18n
   const i18nHandled: number[] = [401, 404, 500]
   let message: string, error: any
 
   if (axios.isAxiosError(e)) {
-    if (
-      typeof toastOrI18n == 'string'
-      && toastOrI18n.trim().length > 0
-    ) {
+    if (typeof toastOrI18n == 'string' && toastOrI18n.trim().length > 0) {
       message = toastOrI18n
       showToast = true
     }
     else {
-      message = t(
-        i18nHandled.includes(e.response?.status ?? -1)
-          ? `toast.error.${e.response!.status}`
-          : 'toast.error.unmanaged',
+      message = t(i18nHandled.includes(e.response?.status ?? -1)
+        // Le ! indique à TypeScript que response n'est pas undefined ici
+        ? `toast.error.${e.response!.status}`
+        : 'toast.error.unmanaged',
       )
     }
     error = e.message
